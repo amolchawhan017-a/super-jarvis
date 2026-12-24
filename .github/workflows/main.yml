@@ -1,4 +1,3 @@
-
 name: Android APK Build
 
 on:
@@ -13,7 +12,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -30,11 +28,12 @@ jobs:
           gradle-version: "8.9"
 
       - name: Build APK
+        working-directory: ./Super_JARVIS_Starter_Project
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: super-jarvis-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Super_JARVIS_Starter_Project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
